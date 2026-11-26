@@ -1,0 +1,26 @@
+{
+  "name": "iron-district-workspace",
+  "version": "1.0.0",
+  "description": "IRON DISTRICT - Premium Gym Website & Complete E-Commerce Platform",
+  "type": "module",
+  "scripts": {
+    "dev": "node run-dev.js",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "seed": "cd backend && npm run seed",
+    "build:frontend": "cd frontend && npm run build",
+    "test:api": "node backend/src/utils/testApi.js"
+  },
+  "keywords": [
+    "gym",
+    "fitness",
+    "react",
+    "nodejs",
+    "express",
+    "mongodb",
+    "ecommerce",
+    "razorpay"
+  ],
+  "author": "Iron District",
+  "license": "ISC"
+}

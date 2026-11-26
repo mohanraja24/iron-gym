@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Accent Color Defaults */
+  --color-accent-rgb: 225 29 72;
+  --color-accent-hover-rgb: 255 51 102;
+  --color-accent-subtle-hover: rgb(225 29 72 / 0.16);
+  --color-button-text: #FFFFFF;
+
+  /* Dark Theme Surfaces (Default) */
+  --color-bg-primary-rgb: 9 9 11;
+  --color-bg-secondary-rgb: 18 18 21;
+  --color-bg-card-rgb: 24 24 27;
+  --color-bg-elevated-rgb: 34 34 38;
+  --color-border-rgb: 39 39 46;
+  --color-bg-hover-rgb: 46 46 56;
+
+  /* Dark Theme Typography */
+  --color-text-primary-rgb: 255 255 255;
+  --color-text-muted-rgb: 161 161 170;
+  --color-text-dim-rgb: 113 113 122;
+
+  --color-scrollbar-track: #09090B;
+}
+
+/* Light Theme Variables */
+[data-theme="light"], .light {
+  --color-accent-subtle-hover: rgb(225 29 72 / 0.12);
+  --color-bg-primary-rgb: 248 250 252;
+  --color-bg-secondary-rgb: 241 245 249;
+  --color-bg-card-rgb: 255 255 255;
+  --color-bg-elevated-rgb: 226 232 240;
+  --color-border-rgb: 226 232 240;
+  --color-bg-hover-rgb: 203 213 225;
+
+  --color-text-primary-rgb: 15 23 42;
+  --color-text-muted-rgb: 71 85 105;
+  --color-text-dim-rgb: 100 116 139;
+
+  --color-scrollbar-track: #F1F5F9;
+}
+
+/* Explicit high-contrast text color enforcement for Light and Dark modes */
+[data-theme="light"] .text-iron-white,
+.light .text-iron-white {
+  color: rgb(15 23 42) !important;
+}
+
+[data-theme="light"] .text-iron-muted,
+.light .text-iron-muted {
+  color: rgb(71 85 105) !important;
+}
+
+[data-theme="light"] .text-iron-dim,
+.light .text-iron-dim {
+  color: rgb(100 116 139) !important;
+}
+
+[data-theme="dark"] .text-iron-white,
+.dark .text-iron-white,
+:root:not(.light) .text-iron-white {
+  color: rgb(255 255 255);
+}
+
+[data-theme="dark"] .text-iron-muted,
+.dark .text-iron-muted,
+:root:not(.light) .text-iron-muted {
+  color: rgb(161 161 170);
+}
+
+[data-theme="dark"] .text-iron-dim,
+.dark .text-iron-dim,
+:root:not(.light) .text-iron-dim {
+  color: rgb(113 113 122);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: rgb(var(--color-bg-primary-rgb));
+    color: rgb(var(--color-text-primary-rgb));
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.01em;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-scrollbar-track, #09090B);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-border-rgb, 39 39 46));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-accent-rgb, 225 29 72));
+}
+
+/* Card hover animation with dynamic accent halo and rich drop shadow */
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-5px);
+  border-color: rgb(var(--color-accent-rgb, 225 29 72));
+  box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.4), 0 0 20px -3px rgb(var(--color-accent-rgb, 225 29 72) / 0.25);
+}
+
+/* Light mode card shadow refinement */
+.light .hover-lift:hover,
+[data-theme="light"] .hover-lift:hover {
+  box-shadow: 0 20px 35px -8px rgba(15, 23, 42, 0.16), 0 8px 16px -4px rgba(15, 23, 42, 0.08), 0 0 16px -2px rgb(var(--color-accent-rgb) / 0.22);
+}
+
+/* Dynamic Accent Badge */
+.badge-discount {
+  background-color: rgb(var(--color-accent-rgb, 225 29 72));
+  color: var(--color-button-text, #FFFFFF);
+  font-weight: 800;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+}
+
+/* High-Contrast Action Buttons: Crisp, clean, no glowing spread */
+button.bg-accent,
+a.bg-accent,
+.shadow-accent {
+  background-color: rgb(var(--color-accent-rgb, 225 29 72)) !important;
+  color: var(--color-button-text, #FFFFFF) !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+button.bg-accent svg,
+a.bg-accent svg {
+  color: var(--color-button-text, #FFFFFF) !important;
+  stroke: var(--color-button-text, #FFFFFF) !important;
+}
+
+button.bg-accent:hover,
+a.bg-accent:hover {
+  background-color: rgb(var(--color-accent-hover-rgb, 255 51 102)) !important;
+  box-shadow: 0 4px 14px 0 rgb(var(--color-accent-rgb, 225 29 72) / 0.35) !important;
+}
+
+/* ========================================================
+   THEME-AWARE BUTTON HOVER STATES
+   Any button or action button link hovered turns into a light red / theme-accent tint
+   ======================================================== */
+
+/* Secondary, Outline, Ghost, and Neutral Buttons */
+button:not(.bg-accent):not([disabled]):hover,
+button:not(.bg-accent):not([disabled]):hover *,
+a.hover\:border-accent:hover,
+a.hover\:border-accent:hover *,
+a.hover\:bg-dark-elevated:hover,
+a.hover\:bg-dark-elevated:hover *,
+a[class*="hover:border-accent"]:hover,
+a[class*="hover:border-accent"]:hover *,
+a[class*="hover:bg-dark-elevated"]:hover,
+a[class*="hover:bg-dark-elevated"]:hover *,
+button[class*="hover:border-accent"]:hover,
+button[class*="hover:border-accent"]:hover *,
+button[class*="hover:bg-dark-elevated"]:hover,
+button[class*="hover:bg-dark-elevated"]:hover *,
+.btn-secondary:hover,
+.btn-outline:hover {
+  background-color: var(--color-accent-subtle-hover, rgb(var(--color-accent-rgb, 225 29 72) / 0.12)) !important;
+  border-color: rgb(var(--color-accent-rgb, 225 29 72)) !important;
+  color: rgb(var(--color-accent-rgb, 225 29 72)) !important;
+}
+
+/* Ensure SVG icons inside hovered buttons turn to accent color */
+button:not(.bg-accent):not([disabled]):hover svg,
+a.hover\:border-accent:hover svg,
+a.hover\:bg-dark-elevated:hover svg,
+a[class*="hover:border-accent"]:hover svg,
+a[class*="hover:bg-dark-elevated"]:hover svg,
+button[class*="hover:border-accent"]:hover svg,
+button[class*="hover:bg-dark-elevated"]:hover svg {
+  color: rgb(var(--color-accent-rgb, 225 29 72)) !important;
+  stroke: rgb(var(--color-accent-rgb, 225 29 72)) !important;
+}
+
+/* Remove any glowing spread */
+.shadow-accent {
+  box-shadow: none !important;
+  filter: none !important;
+}
